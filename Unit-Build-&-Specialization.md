@@ -2,7 +2,7 @@
 
 # Unit Build & Specialization
 
-This is the trunk of the system tree. Every other pillar depends on decisions made here. [[Tactical Combat|Combat]] expresses these builds. [[Enemy AI & Doctrine|Enemies]] use these builds. The [[Narrative & Event Web|narrative]] tracks behavior through these builds. The [[Army Management & Meta-Game|meta-game]] manages these builds. If this pillar is unclear, everything downstream is unclear.
+This is the trunk of the system tree. Every other pillar depends on decisions made here. [[Combat|Tactical Combat]] expresses these builds. [[Enemies|Enemy AI & Doctrine]] use these builds. The [[narrative|Narrative & Event Web]] tracks behavior through these builds. The [[meta-game|Army Management & Meta-Game]] manages these builds. If this pillar is unclear, everything downstream is unclear.
 
 ---
 
@@ -28,7 +28,7 @@ The unit build system is composed of four interconnected layers:
 - [[Equipment & Loadout]] — Define what a unit is carrying. Interacts with skills and stats.
 - [[Stat Progression & Growth]] — How skill points are earned, spent, and how skills level up.
 
-These layers are data-driven. Per the [[Design Principles#6. Engineering & Modding Direction|Engineering & Modding Direction]], all four layers should be defined as Godot Resources or structured data. A unit's build is a composition of stat values, unlocked skills, skill levels, and equipped items. No hard-coded class templates.
+These layers are data-driven. Per the [[Engineering & Modding Direction|Design Principles]], all four layers should be defined as Godot Resources or structured data. A unit's build is a composition of stat values, unlocked skills, skill levels, and equipped items. No hard-coded class templates.
 
 **Behavior Block connection.** Skills are assembled from [[Behavior Blocks]]. Each skill is a chain of blocks with parameters. The stat system determines how those blocks scale. The equipment system determines which blocks are available or modified. This is the data flow:
 
