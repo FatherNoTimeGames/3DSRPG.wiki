@@ -26,3 +26,150 @@ Tactical Combat is the core gameplay moment. It expresses the [[build system|Uni
 - **Range 2:** 19 tiles (center + 6 range-1 + 12 range-2).
 - This provides consistent silhouette families at every radius.
 
+---
+
+## 2. Facing & Positioning
+
+### Facing Rules (Locked)
+
+- **A unit must always choose a direction to face.**
+- **Facing Timing:** Set at the end of the unit's turn. Soft-locked until their next turn. One setting per multi-component turn.
+- **Exceptions:** Triggering a reaction instantly changes the unit's facing to face the triggering attacker. Specific skills/spells may also change facing.
+
+### Hex Facing Zones & Positioning Bonuses (Locked)
+
+Positioning modifies accuracy only. Damage amplification from positioning is gated behind specific skills.
+
+- **Front (1 tile) + Front-Sides (2 tiles):** Baseline accuracy (0% modifier).
+- **Flank / Back-Sides (2 tiles):** +20% accuracy.
+- **Back (1 tile):** +40% accuracy.
+
+---
+
+## 3. The Charge-Time Turn (Locked)
+
+### Core System
+
+- **Charge-Time System:** Inspired by Tactics Ogre/FFT. Every unit has a Charge Meter that fills over time. The fill rate is modified by total equipment weight (lighter fills faster, heavier fills slower).
+- **Base Weight Cost:** At the beginning of a unit's turn, their charge meter is reduced by their total weight. This represents the burden of their gear.
+
+### The 3-Component Turn
+
+A unit's turn consists of up to three components. **All components are optional.**
+
+- **Move (Optional):** Adds charge cost based on distance moved. Skipping Move saves charge.
+- **Action (Optional):** One of: attack / use item / cast spell. Adds charge cost based on action type.
+- **Active Skill (Optional):** Specific skills. Adds charge cost based on skill.
+
+### The "Do Nothing" Action
+
+- A unit can do nothing on their turn (skip all 3 components), paying only the base weight cost. This allows them to act sooner next time, promoting the "hold the line" positioning fantasy.
+
+---
+
+## 4. Reactions & Overwatch
+
+### Free Reactions (Locked)
+
+- **No Charge Cost:** Reactions (like Counterattack) do not add charge cost to the reacting unit. They exist outside the charge economy.
+- **Trigger Cap:** Per-cycle (between the unit's turns), skill-scalable. A core reaction like Counterattack should cap around 3 triggers per cycle at max skill level.
+- **Skill Level Caps:** Similar skill types (weapons, magic) share a max level cap, though the cap does not have to be universal across all types.
+- **Active Turn Immunity:** A unit cannot trigger reactions while actively taking their own turn.
+- **No Countering a Counter:** Reactions never trigger reactions. A unit hit by a counterattack cannot counter back.
+- **Enemy-Only Trigger:** Reactions only trigger when the source of damage is an enemy. Friendly fire never triggers a reaction.
+- **Reaction Facing Shift:** Triggering a reaction instantly changes the unit's facing to face the triggering attacker.
+- **Weapons Only:** Units can only counter using physical weapon attacks (including the unarmed punch). Magic spells cannot be used to counter.
+
+### Reaction Targeting & Weapon Fallback (Locked)
+
+When a unit with a reaction skill is hit by an enemy attack (direct, piercing, or AOE):
+
+1. **Determine the attack direction:** the line from the reacting unit toward the attacker. For origin-based AOE with no clear line, the line toward the caster/origin.
+2. **Valid targets are enemies only.** Allies standing along the line are ignored for trigger validity and target selection.
+3. **Check primary equipped weapon:** is there an enemy within its range along that line? If yes, counter with the primary weapon.
+4. **If not, check secondary equipped weapon** the same way.
+5. **If neither reaches,** and a hand slot is empty, check the base punch (range 1).
+6. **If nothing reaches,** no counter occurs.
+
+The counter is a normal physical attack with the chosen weapon, aimed along that line, applying the weapon's normal behavior (piercing hits all units in the line up to the target; AOE as normal; debuff chances apply).
+
+**Single-target tiebreak (Current Direction):** prefer the triggering attacker if they are within the chosen weapon's range; otherwise the nearest enemy along the line.
+
+**Worked examples:**
+- A crossbow user hit by a 3-range spear: the attacker is within crossbow range along the line, so the counter fires with the crossbow.
+- An archer attacked in melee by a sword: the bow cannot reach an adjacent tile, and with no secondary weapon the counter falls back to the base punch (empty offhand).
+- A Mage hit by an assassin: The Mage cannot cast a spell to counter. They must strike with their equipped staff, or punch if their hands are full/empty.
+- A piercing spear thrust that hits the unit behind its target: that unit's counter fires back along the line. With a spear equipped, the counter itself pierces, hitting both the intervening unit and the original attacker. The original attacker does not counter back (Active Turn Immunity), and the intervening unit does not counter back either (No Countering a Counter).
+- Your own mage's AOE catches you: no counter triggers (Enemy-Only Trigger).
+
+### Base Punch (Current Direction)
+
+- **Each hand slot not holding a weapon, shield, or offhand item provides a base punch attack,** range 1. Both punches are the same attack.
+- **A fully unarmed unit has two punch options.** This makes unarmed a viable build axis that skills can be built around, not merely a fallback.
+- **Scales with the Fists weapon skill;** weak by default.
+- The reaction fallback chain uses the punch when a hand is empty and no equipped weapon reaches.
+
+### Overwatch (Locked)
+
+- **Overwatch is an Active Skill:** it sets a watched direction and immediately ends the unit's turn. It behaves like a reaction skill but is never passive.
+- **Watched zone:** the unit's front arc extended to its weapon range.
+- **Trigger conditions:** enemy movement through the watched arc, or enemy attacks originating from the watched arc.
+- **Shared Cap:** Overwatch triggers draw from the same per-cycle reaction cap as counters. Each overwatch trigger consumes one.
+- **Single-Shot per Activation:** once overwatch fires, the state is spent. A second enemy moving into the arc gets nothing.
+- **Coexists with Counters:** the unit's own counterattacks do not cancel overwatch, and overwatch firing does not cancel the unit's counter ability. Both draw from the shared cap.
+- **Persistence:** the watched state lasts until it fires once, or until the unit's next turn.
+- **Future unlock (Current Direction):** a passive skill granting persistent overwatch (resume watching after firing). To be designed on [[Skills]].
+
+---
+
+## 5. Friendly Fire (Locked)
+
+- **Default Rule:** Piercing attacks and AOE effects affect *all units* in their path/area, including allies.
+- **Exceptions:** Specific skills or spells may be explicitly designed to avoid friendly fire (e.g., "Deals damage to all *enemies* in area"). These exceptions will be defined on a case-by-case basis in [[Skills]].
+
+---
+
+## 6. Auras & Zones of Control
+
+### Rampart Aura (Baseline)
+
+- **Rampart Aura:** TO style. The unit gains a free attack when an adjacent enemy enters or moves through their aura (subject to reaction trigger rules and caps).
+
+### Zone of Control Variant (Current Direction)
+
+- **Zone of Control:** D&D/Those Who Rule style. Explored as a skill level unlock. Triggers a free attack when an enemy *leaves* the aura within weapon range.
+
+### Weapon Identity & Debuffs (Locked)
+
+- **Every weapon type — and subtype where logical — has an associated debuff chance** that defines its identity. Examples: most blunt weapons carry a chance to stun (with special outliers); axes carry a chance to sunder armor. Debuffs should be logical and create realistic weapon identities.
+- **Exceptions:** Bows and crossbows carry no debuff. Their identity is range and safety.
+- **Polearms (Locked):** spears carry no debuff; their identity is reach and piercing line attacks. Subtypes like halberds and poleaxes may carry debuffs (e.g., sunder or bleed).
+
+---
+
+## 7. UI Requirements (Critical)
+
+### Dynamic Turn Order List
+
+- **Requirement:** The game must show a long, projected timeline of upcoming turns.
+- **Dynamic Updates:** The list must update dynamically as actions are taken and charge costs are paid. When a unit acts and pays a charge cost, the list recalculates to show how that affected everyone's upcoming turn order.
+- **Readability:** Must be readable at a glance, allowing the player to plan around charge delays.
+
+### No Handholding / Explicit Language
+
+- **Rule:** The UI should not solve tactical puzzles for the player. We will not color-code grid tiles to warn of friendly fire or highlight "safe" zones.
+- **Explicit Tooltips:** Instead, tooltips must use precise, unambiguous language to describe exactly what an effect does.
+  - *Example:* "Deals Fire damage to **all units** in a 2-hex radius." (Implies friendly fire).
+  - *Example:* "Restores HP to **all allies** in a 2-hex radius." (Implies no friendly benefit to enemies).
+- The player is expected to look at the spatial preview, read the explicit text, and make their own tactical decision.
+
+---
+
+## 8. Open Questions
+
+- **Dual-wield and unarmed interaction:** Can a fully unarmed unit attack with both punches in one Action component? Belongs on [[Skills]].
+- **Persistent overwatch passive:** exact unlock tier and behavior. Belongs on [[Skills]].
+- **Ranged minimum ranges:** whether bows/crossbows have minimum ranges. Belongs on [[Equipment & Loadout]] but affects reaction logic.
+- **Exact charge fill rate formulas:** the math governing weight vs. fill speed.
+- **Exact charge costs per component:** the math for Move (per tile), Action (per type), and Active Skill (per skill).
+- **Reaction skill level caps:** exact numbers for weapon vs. magic caps.
