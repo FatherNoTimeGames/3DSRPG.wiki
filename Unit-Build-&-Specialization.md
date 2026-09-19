@@ -23,12 +23,10 @@ These are locked. They govern every decision on this page and its sub-pages.
 
 The unit build system is composed of four interconnected layers:
 
-| Layer | Purpose | Sub-Page |
-|---|---|---|
-| **Stats** | Define a unit's aptitudes and scaling potential. | [[Stats]] |
-| **Skills** | Define what a unit can do. Unlocked with points, improved through use. | [[Skills]] |
-| **Equipment** | Define what a unit is carrying. Interacts with skills and stats. | [[Equipment & Loadout]] |
-| **Progression** | How skill points are earned, spent, and how skills level up. | [[Stat Progression & Growth]] |
+- [[Stats]] — Define a unit's aptitudes and scaling potential.
+- [[Skills]] — Define what a unit can do. Unlocked with points, improved through use.
+- [[Equipment & Loadout]] — Define what a unit is carrying. Interacts with skills and stats.
+- [[Stat Progression & Growth]] — How skill points are earned, spent, and how skills level up.
 
 These layers are data-driven. Per the [[Design Principles#6. Engineering & Modding Direction|Engineering & Modding Direction]], all four layers should be defined as Godot Resources or structured data. A unit's build is a composition of stat values, unlocked skills, skill levels, and equipped items. No hard-coded class templates.
 
