@@ -48,9 +48,9 @@ The system is built around **8 stats**. All eight are now identified.
 
 ### Wisdom (WIS)
 - **Primary:** Magic critical rate. Debuff chance and application strength. Healing amount.
-- **Secondary:** Magic defense.
-- **Not governed by WIS:** Buff/debuff duration (static, set by the skill/spell).
-- **Design Note:** WIS is the support/finesse caster stat. It governs healing, debuffs, and magical precision. WIS carries many responsibilities (magic crit, debuff chance, magic defense, healing). Watch for dominance during playtesting.
+- **Secondary:** None. Magic mitigation belongs solely to Resolve.
+- **Not governed by WIS:** Buff/debuff duration (static, set by the skill/spell). Magic damage mitigation (Resolve only).
+- **Design Note:** WIS is the support/finesse caster stat. It governs healing, debuffs, and magical precision. WIS carries three core responsibilities (magic crit, debuff chance, healing). Watch for dominance during playtesting.
 
 ### Charisma (CHA)
 - **Primary:** Recruitment chance (Recruit active skill scales off CHA, mitigated by enemy loyalty). Effectiveness of social skills (talking, singing, commanding, persuading).
@@ -59,7 +59,7 @@ The system is built around **8 stats**. All eight are now identified.
 - **Design Note:** CHA bridges tactical combat and narrative. It is the commander's stat. Enemy leaders are not recruitable by default (see [[Recruitment]]).
 
 ### Resolve (RES)
-- **Primary:** Reduces magic damage taken (the "magic armor" role). Reduces enemy debuff success chance.
+- **Primary:** Reduces magic damage taken (the sole stat source of magic mitigation). Reduces enemy debuff success chance.
 - **Design Note:** Resolve is the mental/magical toughness stat. It fills the magic-defense gap and creates distinct defensive archetypes. See the physical/magic tank split below.
 
 ---
@@ -68,20 +68,20 @@ The system is built around **8 stats**. All eight are now identified.
 
 These govern how stats behave and are locked per the [[Unit Build & Specialization]] architecture.
 
-- **All characters share the same possible base stat ceiling.** No character is locked out of a stat. A character can theoretically reach the maximum in every stat, though in practice they will specialize.
-- **Characters differ in starting base stats and growth rates.** A recruit's base stats indicate what they are good at and what they continue to grow into.
-- **There is a global hard cap.** No stat can exceed this cap, regardless of growth or equipment.
+- **Base stats are the level 1 innate values, capped at 10.** A recruit's base stats are fixed at recruitment and never change. All growth happens on top of them.
+- **There is a global hard cap on growth:** the absolute maximum value a stat can reach through level-ups. It is dictated by max level and the growth curve. It is unrelated to temporary buffs at this time.
+- **Growth per level scales with base stats.** A character with STR 10 and AGI 5 gains substantially more STR than AGI on each level up. Base stats indicate what a character is good at and what they continue to grow into.
+- **Growth follows an asymptotic curve (diminishing returns).** Early and mid-level growth feels substantial, but late-level growth flattens out. This prevents high-level units from vastly outscaling mid-level units, keeping the army cohesive.
 - **Some stats may have soft caps.** Beyond a soft cap, the marginal benefit of additional points decreases.
 - **Dodge should not reach 100%.** 95% is likely too high. Evasion must leave room for counterplay and guaranteed-hit mechanics.
 - **At level 1, current stats equal base stats.** Growth begins at level 2.
-- **At level 2 and beyond, base stats influence growth.** A character with high base STR will continue to grow STR faster than a character with low base STR.
 - **Growth rates may shift slightly depending on invested skills.** A character who invests heavily in polearm skills may see slightly faster STR growth.
 
 ---
 
 ## 3. Stat Budget and Outliers (Locked)
 
-- **Base stat cap:** 10 per stat.
+- **Base stat cap:** 10 per stat (at level 1, innate).
 - **Average base stat:** 5 per stat (top of the average range).
 - **Average total budget:** 40 points across 8 stats (8 × 5).
 - **Outliers:** Characters with total base stats **10–13 points above or below** the average budget (roughly 27–30 or 50–53 total). Outliers should be noticeable and meaningful.
@@ -91,11 +91,20 @@ These govern how stats behave and are locked per the [[Unit Build & Specializati
 
 ## 4. Stat Progression and Growth (Locked)
 
+- **Growth is deterministic, not random.** Each level, every stat gains a fractional amount derived from its base stat and modified slightly by invested skills. Fractions accumulate; the displayed integer updates when thresholds are crossed.
 - **Skill points are gained on level up.** Gain is probably flat per level.
-- **Stats grow through leveling,** influenced by base stats and invested skills.
+- **Stats grow through leveling,** influenced by base stats and invested skills, per the growth scaling principle in Section 2.
 - **Base stats are fixed at recruitment.** A character's base stats do not change after they are recruited. Growth happens on top of base stats.
 - **Movement bonus is locked to base AGI.** The AGI movement threshold modifier does not increase as AGI grows through leveling. This makes recruitment decisions permanent and meaningful.
 - **Dodge scales with current AGI.** As AGI grows through leveling, dodge chance increases.
+- **Authored variance replaces dice.** Permanent or temporary stat changes come from narrative events, injuries, training facilities, and authored breakthrough moments — not random level-up rolls.
+
+### Growth Parameters (Current Direction)
+
+- **Level cap:** 50–100 (placeholder range). This gives meaningful progression without making each level feel too small.
+- **Global stat cap & Curve:** The absolute cap is higher than 20 (likely 30–40). The *growth curve* is designed with diminishing returns: a base-10 stat should reach roughly 15 by level 20 and 20 by level 30, flattening out significantly afterward. This ensures high-level units don't vastly outscale mid-level units.
+- **Growth formula (sketch, editable):** `gain_per_level(stat) = G × (base_stat / 10) × (1 − current_stat / GLOBAL_CAP)`, where G is a global growth constant (placeholder ~1.2) and the dampening term asymptotes growth toward the global cap.
+- **UI shows comparative aptitudes,** not exact formulas (e.g., "STR growth: High"), per the [[Interface & Readability]] transparency direction.
 
 ---
 
@@ -107,7 +116,7 @@ Derived stats are calculated from base stats, equipment, and skills. They are no
 - **Movement Range:** `Base Move (5) + AGI Threshold Modifier − (Weight / Divisor) + Temporary Buffs`. See [[Tactical Combat]] for full formula.
 - **Evasion %:** Derived from current AGI + equipment + skills. Capped at the global evasion limit.
 - **Physical Mitigation:** Derived from equipment armor only. NOT from VIT.
-- **Magic Mitigation:** Derived from Resolve + equipment. Armor does NOT reduce magic damage.
+- **Magic Mitigation:** Derived from Resolve (sole stat source) + possibly equipment (open question). Armor does NOT reduce magic damage.
 - **Charge Fill Rate:** Modified by total equipment weight. Heavier gear fills slower. See [[Tactical Combat]].
 - **Debuff Resistance:** Derived from Resolve. Reduces enemy debuff success chance.
 
@@ -118,9 +127,9 @@ Derived stats are calculated from base stats, equipment, and skills. They are no
 Resolve creates distinct defensive archetypes. This is a locked design principle.
 
 - **Physical tank:** High armor (equipment) + high VIT (HP). Resists physical damage. Vulnerable to magic and debuffs.
-- **Magic tank:** High Resolve + high WIS (magic defense). Resists magic and debuffs. Vulnerable to physical damage.
+- **Magic tank:** High Resolve (+ magic-resist gear, open question). Resists magic and debuffs. Vulnerable to physical damage.
 
-**Critical rule:** Armor (equipment) reduces PHYSICAL damage only. It does NOT reduce magic damage. Only Resolve reduces magic damage. This preserves the "magic counters armor" counterplay. A high-armor unit with low Resolve is genuinely vulnerable to magic.
+**Critical rule:** Armor (equipment) reduces PHYSICAL damage only. It does NOT reduce magic damage. Only Resolve reduces magic damage. WIS does not mitigate magic damage in any way. This preserves the "magic counters armor" counterplay. A high-armor unit with low Resolve is genuinely vulnerable to magic.
 
 **Tuning warning:** We must ensure high-armor units don't also have high Resolve by default. If a unit can easily stack both armor and Resolve, they resist everything and become uncounterable. Equipment and skill design should encourage tradeoffs between physical and magical defense.
 
@@ -153,7 +162,7 @@ Base AGI: 6 → Move +1
 Current AGI: 10 → Dodge 24%
 ```
 
-The recruitment screen must also show the movement and initiative implications of a recruit's base stats so the player can make informed choices.
+The recruitment screen must also show the movement and initiative implications of a recruit's base stats so the player can make informed choices. Growth aptitudes should be shown comparatively (e.g., "STR growth: High"), not as exact formulas.
 
 ---
 
@@ -174,8 +183,8 @@ These are documented blind spots and god-stat risks identified during system des
 **The Rule:** VIT governs HP only. Armor/mitigation comes from equipment. VIT's only secondary role is light-magic healing scaling (at 0.3×).
 
 ### Risk D: Wisdom Load
-**The Trap:** WIS governs magic crit, debuff chance, magic defense, and healing. This is many responsibilities and could make WIS a god stat for casters.
-**The Rule:** Watch WIS during playtesting. If every caster dumps everything into WIS and ignores INT, we have a problem. Consider offloading spell stability or magic defense if WIS becomes dominant.
+**The Trap:** WIS governs magic crit, debuff chance, and healing. Now that magic defense has moved to Resolve and spell stability has been removed, WIS carries three core responsibilities — fewer than before, but still the caster's central stat.
+**The Rule:** Watch WIS during playtesting. If every caster dumps everything into WIS and ignores INT, we have a problem. INT must remain the offensive caster stat.
 
 ### Risk E: Resolve / Armor Stacking
 **The Trap:** If units can easily stack both high armor and high Resolve, they resist everything and become uncounterable.
@@ -185,8 +194,10 @@ These are documented blind spots and god-stat risks identified during system des
 
 ## 10. Open Questions
 
-- **Spell stability:** Removed from WIS. If we later implement casting interruption, we may reintroduce a stat or skill to resist it. Currently casting resolves cleanly.
-- **Exact movement penalty divisor:** The formula `Movement Range = Base Move + AGI Modifier − (Weight / Divisor)` needs tuning. The divisor determines how harshly weight penalizes movement.
-- **Magic defense from equipment:** Whether equipment contributes to magic defense (alongside Resolve) or whether Resolve is the sole source of magic mitigation.
-- **Stat growth formulas:** Exact growth rates and how invested skills modify them.
+- **Exact level cap:** 50, 100, or somewhere in between? Depends on campaign battle count.
+- **Exact global hard cap value:** Likely 30-40, based on the asymptotic curve design.
+- **Exact growth formula and global growth constant G.** The sketch formula is a starting point.
+- **Exact movement penalty divisor:** The formula `Movement Range = Base Move + AGI Modifier − (Weight / Divisor)` needs tuning.
+- **Magic defense from equipment:** Whether equipment contributes to magic mitigation alongside Resolve, or whether Resolve is the sole source.
 - **Soft cap values:** Which stats have soft caps and at what values.
+- **Training facility mechanics:** Active vs. passive training, limited slots, XP rate, resource costs. Lives on [[Army Management & Meta-Game]].
