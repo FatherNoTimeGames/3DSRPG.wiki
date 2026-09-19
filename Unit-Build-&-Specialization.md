@@ -76,22 +76,26 @@ Stats define a unit's aptitudes. They determine how skills scale, how fast skill
 | **Agility (AGI)** | Dodge (scales with current AGI); movement thresholds (locked to base AGI). |
 | **Dexterity (DEX)** | Physical accuracy and crit; minor contribution to magic accuracy/crit (~0.25×). |
 | **Intelligence (INT)** | Magic damage and magic hit rate. |
-| **Wisdom (WIS)** | Magic crit, debuff chance, healing amount; magic defense (pending overlap review with Resolve). |
+| **Wisdom (WIS)** | Magic crit, debuff chance, healing amount. |
 | **Charisma (CHA)** | Recruitment, social skills, surrender dialogue checks vs. enemy loyalty. |
-| **Resolve (RES)** | Magic damage mitigation; debuff resistance. |
+| **Resolve (RES)** | Magic damage mitigation (sole stat source); debuff resistance. |
 
 ### Stat System Principles (Locked)
 
-- **All characters share the same possible base stat ceiling.** No character is locked out of a stat. A character can theoretically reach the maximum in every stat, though in practice they will specialize.
-- **Characters differ in starting base stats and growth rates.** A recruit's base stats indicate what they are good at and what they continue to grow into.
-- **There is a global hard cap.** No stat can exceed this cap, regardless of growth or equipment.
+- **Base stats are the level 1 innate values, capped at 10.** Fixed at recruitment; all growth happens on top of them.
+- **There is a global hard cap on growth:** the maximum value a stat can reach through level-ups, dictated by max level and the growth curve. Unrelated to temporary buffs at this time.
+- **Growth is deterministic, not random.** Each level, every stat gains a fractional amount derived from its base stat and modified by invested skills.
+- **Growth per level scales with base stats.** A character with STR 10 and AGI 5 gains substantially more STR than AGI on each level up.
 - **Some stats may have soft caps.** Beyond a soft cap, the marginal benefit of additional points decreases.
 - **Dodge should not reach 100%.** 95% may already be too high. Evasion must leave room for counterplay.
 - **At level 1, current stats equal base stats.** Growth begins at level 2.
-- **At level 2 and beyond, base stats influence growth.** A character with high Strength will continue to grow Strength faster than a character with low Strength.
 - **Growth rates may shift slightly depending on invested skills.** A character who invests heavily in polearm skills may see slightly faster Strength growth.
 
 See [[Stats]] for budgets, outliers, caps, progression, derived stats, and system risks.
+
+### Training and Underleveled Units (Current Direction)
+
+- **Bench units can train in the mobile hub.** A training facility allows underleveled units to gain XP without being in the active party, supporting the "army stewardship" fantasy. See [[Army Management & Meta-Game]] for details.
 
 ---
 
