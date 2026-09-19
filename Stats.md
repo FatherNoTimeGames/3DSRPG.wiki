@@ -4,7 +4,7 @@
 
 Stats define a unit's aptitudes. They determine how skills scale, how fast skills grow, and what a unit is naturally good at. They are the skeleton of the [[Unit Build & Specialization]] system.
 
-Per the [[Design Principles]], all characters share the same possible base stat ceiling, but differ in starting base stats and growth rates. Stats are data-driven and their scaling weights are configurable per skill (see [[Design Principles#6. Engineering & Modding Direction|Engineering & Modding Direction]]).
+Per the [[Design Principles]], all characters share the same possible base stat ceiling, but differ in starting base stats and growth rates. Stats are data-driven and their scaling weights are configurable per skill (see [[Engineering & Modding Direction|Design Principles]]).
 
 ---
 
