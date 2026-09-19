@@ -147,3 +147,46 @@ Per the [[Interface & Readability]] pillar, the character sheet must display bas
 This is especially critical for AGI, where base AGI determines movement but current AGI determines dodge. The UI must make this split clear to avoid confusion.
 
 Example display:
+
+```
+Base AGI: 6 → Move +1
+Current AGI: 10 → Dodge 24%
+```
+
+The recruitment screen must also show the movement and initiative implications of a recruit's base stats so the player can make informed choices.
+
+---
+
+## 9. System Risks and Tuning Warnings
+
+These are documented blind spots and god-stat risks identified during system design. They must be respected during implementation to preserve build diversity.
+
+### Risk A: The Dexterity Universal Tax
+**The Trap:** If DEX affects magic accuracy/crit at too high a rate, every caster will be forced to invest in DEX, making it a universal tax.
+**The Rule:** DEX contributes to magic accuracy/crit at ~0.25× rate. Pure casters should lose no more than ~1-2 points of effective accuracy/crit by ignoring DEX. Keep the ratio low enough that DEX is a bonus for hybrids, not a requirement for everyone.
+
+### Risk B: The Agility Extra-Turn Trap
+**The Trap:** If AGI governed turn frequency, it would be the most important stat in the game.
+**The Rule:** AGI does NOT govern initiative or turn order. Turn order is handled by the charge-time system and equipment weight. AGI governs dodge and movement only.
+
+### Risk C: The Vitality Double-Dip
+**The Trap:** If VIT contributed to both HP and armor, it would be a god stat for tanks.
+**The Rule:** VIT governs HP only. Armor/mitigation comes from equipment. VIT's only secondary role is light-magic healing scaling (at 0.3×).
+
+### Risk D: Wisdom Load
+**The Trap:** WIS governs magic crit, debuff chance, magic defense, and healing. This is many responsibilities and could make WIS a god stat for casters.
+**The Rule:** Watch WIS during playtesting. If every caster dumps everything into WIS and ignores INT, we have a problem. Consider offloading spell stability or magic defense if WIS becomes dominant.
+
+### Risk E: Resolve / Armor Stacking
+**The Trap:** If units can easily stack both high armor and high Resolve, they resist everything and become uncounterable.
+**The Rule:** Equipment and skill design should encourage tradeoffs between physical and magical defense. Heavy armor and Resolve-boosting gear should be somewhat exclusive or costly.
+
+---
+
+## 10. Open Questions
+
+- **Spell stability:** Removed from WIS. If we later implement casting interruption, we may reintroduce a stat or skill to resist it. Currently casting resolves cleanly.
+- **Exact movement penalty divisor:** The formula `Movement Range = Base Move + AGI Modifier − (Weight / Divisor)` needs tuning. The divisor determines how harshly weight penalizes movement.
+- **Magic defense from equipment:** Whether equipment contributes to magic defense (alongside Resolve) or whether Resolve is the sole source of magic mitigation.
+- **Stat growth formulas:** Exact growth rates and how invested skills modify them.
+- **Soft cap values:** Which stats have soft caps and at what values.
