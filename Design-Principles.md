@@ -14,7 +14,7 @@ The foundational commitments that define what this game is and what it refuses t
 - **The commander fantasy.** The player is a general and manager of specialists, not a chosen one. They lead, build, adapt, and make hard calls. They are not destiny's instrument.
 - **Dark, human, morally ambiguous.** The tone is grounded in human conflict, political tension, and difficult choices. There are no angels, no demons, no cosmic good-vs-evil. There are people, factions, interests, and consequences.
 - **Mechanical depth as player expression.** Every system exists to give the player more meaningful choices, not to simulate complexity for its own sake. If a mechanic doesn't open a new tactical or strategic option, it doesn't belong.
-- **Reactive structure, authored cohesion.** The story is not procedurally generated. It is an authored [[Narrative & Event Web|event web]] that reacts to player behavior. The player's choices matter, but the world is coherent and handcrafted.
+- **Reactive structure, authored cohesion.** The story is not procedurally generated. It is an authored [[event web|Narrative & Event Web]] that reacts to player behavior. The player's choices matter, but the world is coherent and handcrafted.
 
 ---
 
@@ -22,10 +22,10 @@ The foundational commitments that define what this game is and what it refuses t
 
 What the player should feel, moment to moment and mission to mission.
 
-- **Build freedom.** The player should be able to experiment with [[Unit Build & Specialization|unit builds]] without fear of irreversible mistakes. Specialization should emerge from use, not from a class selection menu. Hybrid builds should be viable. Late-game builds should not collapse into a single optimal template.
+- **Build freedom.** The player should be able to experiment with [[unit builds|Unit Build & Specialization]] without fear of irreversible mistakes. Specialization should emerge from use, not from a class selection menu. Hybrid builds should be viable. Late-game builds should not collapse into a single optimal template.
 - **Tactical readability.** The player should understand why they won or lost. Positioning, counterplay, and terrain should be legible. Enemy intent should be learnable. The game should never feel like it's hiding the ball.
 - **Meaningful consequences.** Choices in and out of battle should ripple. Sparing a leader, executing a prisoner, retreating from a fight, recruiting from a faction—these should be tracked through [[Battlefield Behavior Tracking]] and should matter. But consequences should be traceable, not invisible.
-- **Army stewardship, not survival scraping.** The player is nurturing a small army of specialists. The emotional core is investment in those units, not anxiety about resource depletion. [[Army Management & Meta-Game|Army management]] should feel like tending a garden, not rationing water in a desert.
+- **Army stewardship, not survival scraping.** The player is nurturing a small army of specialists. The emotional core is investment in those units, not anxiety about resource depletion. [[Army management|Army Management & Meta-Game]] should feel like tending a garden, not rationing water in a desert.
 
 ---
 
@@ -39,9 +39,9 @@ Rules that govern how mechanical systems should behave.
 - **Skills improve through use.** The player's actions in battle should shape their units' growth. This is the core of the One Vision-inspired philosophy: doing a thing makes you better at that thing, and the player chooses what to do.
 - **Recommendation guides, never gates.** The [[Skill Recommendation System]] should help new players find effective builds, but it should never prevent the player from choosing a different path. Recommendations are suggestions, not requirements.
 - **Enemies use the same rules.** Enemies should be built from the same stat, skill, and equipment systems available to the player. No enemy should have a mechanic the player can't access or understand. Asymmetry comes from composition and doctrine, not from secret rules.
-- **Unit inspection is universal.** During the player's turn or between enemy turns, the player can select any unit on the field and view its [[Interface & Readability|unit sheet]]: base stats, current skills, equipment, and any other set-in-stone information. This supports informed [[Recruitment]] decisions and readable enemy roles. Available skill points may be hidden. The AI has access to the same visible information but cannot recruit player units.
+- **Unit inspection is universal.** During the player's turn or between enemy turns, the player can select any unit on the field and view its [[unit sheet|Interface & Readability]]: base stats, current skills, equipment, and any other set-in-stone information. This supports informed [[Recruitment]] decisions and readable enemy roles. Available skill points may be hidden. The AI has access to the same visible information but cannot recruit player units.
 - **Line of sight governs targeting, not information.** There is no fog of war. The player and the AI can see the full map and all units at all times. Line of sight applies when a unit attempts to target another unit with an attack or skill. If terrain blocks the path and the skill cannot travel through, over, or spawn on the far side of the obstruction, the target is invalid. Skills that bypass walls (arcing projectiles, teleportation effects, area spells that spawn at a location) are exempt. This rule applies equally to the player and to enemies. See [[Line of Sight & Targeting]].
-- **Enemy AI should think like a person, not a solver.** The AI has access to the same unit information the player can see through inspection: base stats, current skills, and equipment. It should not read internal state the player cannot see—cooldowns, available skill points, or the player's intentions. It should react to observable behavior: what happened last turn, which units are exposed, which allies are threatened. Enemies should feel resourceful, varied, and occasionally fallible, like opposing commanders making calls under pressure. Perfect optimization is not the goal. Believable opposition is. The [[Skill Recommendation System]] should inform [[Enemy AI & Doctrine|enemy generation]], producing units with easily identifiable roles.
+- **Enemy AI should think like a person, not a solver.** The AI has access to the same unit information the player can see through inspection: base stats, current skills, and equipment. It should not read internal state the player cannot see—cooldowns, available skill points, or the player's intentions. It should react to observable behavior: what happened last turn, which units are exposed, which allies are threatened. Enemies should feel resourceful, varied, and occasionally fallible, like opposing commanders making calls under pressure. Perfect optimization is not the goal. Believable opposition is. The [[Skill Recommendation System]] should inform [[enemy generation|Enemy AI & Doctrine]], producing units with easily identifiable roles.
 
 ---
 
@@ -63,7 +63,7 @@ Rules that govern how story, reactivity, and player behavior interact.
 
 Things this game deliberately does not do. These are not "not yet decided." They are decided: these are out.
 
-- **No survival/scarcity mechanics.** The game is not Darkest Dungeon. There is no stress meter, no starvation, no resource depletion as a core loop. [[Army Management & Meta-Game|Army management]] is about building and specializing, not about keeping people alive through deprivation.
+- **No survival/scarcity mechanics.** The game is not Darkest Dungeon. There is no stress meter, no starvation, no resource depletion as a core loop. [[Army management|Army Management & Meta-Game]] is about building and specializing, not about keeping people alive through deprivation.
 - **No ammunition management.** Ranged weapons do not track ammo as a resource. This is a tactical game, not a logistics sim.
 - **No sanity or morale management.** Units do not have a sanity meter. They do not break psychologically as a persistent system. Fear and routing may exist as battlefield effects, but not as a resource to manage between battles.
 - **No time pressure as a core strategic driver.** The player should not be forced into decisions by a ticking clock at the strategic layer. Time-sensitive events may exist in the narrative, but the core loop is not about racing a timer.
