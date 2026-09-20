@@ -2,33 +2,26 @@
 
 # Skill List
 
+**Contents:**
+- [[Weapon Skills]]
+- [[Armor Skills]]
+- [[Support Skills]]
+- [[Technique Skills]]
+- [[Magic Skills]]
+
 The Skill List is the master catalog index for every skill in the game. The system rules, framework, and tagging model live on [[Skills]]; this page and its category sub-pages hold the actual skill content. This page defines how the catalog is organized and how every skill entry must be documented.
 
 ---
 
 ## 1. How to Use This Catalog
 
-- **Navigate by category.** Every skill belongs to exactly one Category (its unlock tree). Browse the Category Index below to reach the category pages, which hold the individual skill entries.
+- **Navigate by category.** Every skill belongs to exactly one Category (its unlock tree). Browse the Contents list above to reach the category pages, which hold the individual skill entries.
 - **Rules live elsewhere.** If a rule about how skills behave is unclear, consult [[Skills]]. This catalog records *what each skill is*, not *how the system works*.
 - **Status tracking.** Each category page is marked with a completion status so we know what is drafted, in progress, or empty.
 
 ---
 
-## 2. Category Index
-
-| Category Page | Contents | Status |
-|---|---|---|
-| [[Weapon Skills]] | Blade, Polearm, Blunt, Staff, Fists, Bows, Crossbows, Firearms, Axe, Exotic, Spellbooks, Shields. Includes weapon arts. | Empty |
-| [[Armor Skills]] | Heavy Armor, Medium Armor, Light Armor, Clothing. | Empty |
-| [[Support Skills]] | Singing, Command, Rally, First Aid, and similar CHA-scaled ally kits. | Empty |
-| [[Technique Skills]] | Steal, Sneak, Recruit, Overwatch, Field Medicine, Jump, Wade, and similar personal utility. | Empty |
-| [[Magic Skills]] | Fire, Ice, Water, Lightning, Earth, Air, Light, Dark spell schools. | Empty |
-
-Category pages are created and populated as design proceeds. A category page may be split into sub-pages (e.g., one per weapon type or per magic school) once it grows large enough to become unwieldy.
-
----
-
-## 3. Skill Entry Template (Documentation Convention)
+## 2. Skill Entry Template (Documentation Convention)
 
 Every skill entry on a category page must include the following fields, mirroring the anatomy on [[Skills]]. Fields that do not apply are marked "N/A." Values marked *(tune)* are placeholders set during balancing.
 
@@ -66,7 +59,7 @@ Every skill entry on a category page must include the following fields, mirrorin
 
 ---
 
-## 4. Tag Legend (Quick Reference)
+## 3. Tag Legend (Quick Reference)
 
 Full definitions live on [[Skills]]. Reproduced here for catalog readability.
 
@@ -78,7 +71,7 @@ Full definitions live on [[Skills]]. Reproduced here for catalog readability.
 
 ---
 
-## 5. UI & Readability Requirements
+## 4. UI & Readability Requirements
 
 Carried from [[Skills]] Section 10 and [[Interface & Readability]]:
 
@@ -89,7 +82,7 @@ Carried from [[Skills]] Section 10 and [[Interface & Readability]]:
 
 ---
 
-## 6. Catalog Conventions
+## 5. Catalog Conventions
 
 - **Weapon arts live on the weapon category page,** under their weapon type's entry, as payloads of that weapon skill (4 arts per weapon skill category, per [[Skills]]).
 - **Spells and techniques live on their school's entry** within the Magic or Support category page, as payloads of the Unlock skill.
@@ -98,8 +91,7 @@ Carried from [[Skills]] Section 10 and [[Interface & Readability]]:
 
 ---
 
-## 7. Open Questions
+## 6. Open Questions
 
-- **Sub-page splitting threshold:** at what size does a category page split into per-weapon-type or per-magic-school sub-pages? (Proposed: split when a single category page exceeds roughly 30 entries or becomes hard to scan.)
+- **Sub-page splitting threshold:** at what size does a category page split into per-weapon-type or per-magic-school sub-pages? (Proposed: split when a single category page exceeds roughly 30 entries or becomes hard to scan).
 - **Naming conventions:** whether skill names follow any pattern (e.g., weapon arts named after the weapon, spells named after the school).
-- **Seeding:** whether to pre-populate the catalog with skills already named in design discussion (Counterattack, Rampart Aura, Zone of Control, Overwatch, Mighty Strike, Precision Shot, Field Medicine, Dual Wield, Jump, Wade, Swiftfoot, Steal, Sneak, Recruit, etc.) as starter entries, or begin category pages empty.
