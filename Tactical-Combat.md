@@ -2,6 +2,9 @@
 
 # Tactical Combat
 
+**Contents:**
+- [[Debuffs]]
+
 Tactical Combat is the core gameplay moment. It expresses the [[build system|Unit Build & Specialization]], generates the inputs for the [[narrative|Narrative & Event Web]], and drives the [[death/injury system|Death, Injury & Consequence]]. The core loop uses a charge-time turn structure on a hexagonal grid.
 
 ---
@@ -50,8 +53,13 @@ Positioning modifies accuracy only. Damage amplification from positioning is gat
 
 ### Core System
 
-- **Charge-Time System:** Inspired by Tactics Ogre/FFT. Every unit has a Charge Meter that fills over time. The fill rate is modified by total equipment weight (lighter fills faster, heavier fills slower).
-- **Base Weight Cost:** At the beginning of a unit's turn, their charge meter is reduced by their total weight. This represents the burden of their gear.
+- **CT (Charge Time tick):** The base unit of time in the charge-time system. Every time 1 CT tick passes, every unit's charge gauge receives +1 CT.
+- **Charge Gauge:** Every unit has a charge gauge that fills over time. When the gauge reaches its **gauge max**, the unit's turn comes up.
+- **Default gauge max:** 50 CT. A unit with no equipment weight acts once per 50 CT ticks.
+- **Global turn:** 50 CT ticks (e.g., Turn 1 ends at 50 CT, Turn 2 ends at 100 CT). **Strictly a pacing descriptor** for design and narrative. It is not a mechanical measurement, must never trigger mechanics, and must never be displayed in the UI.
+- **Equipment weight:** Increases the gauge max. A unit with total effective equipment weight `W` has a gauge max of `50 + W` CT. This means heavier units act less frequently (they need more CT ticks to reach their threshold).
+- **Gauge Reset:** After a unit takes its turn, its gauge resets to 0. It must then accumulate enough CT ticks to reach its gauge max again. 
+- **STR mitigation:** STR reduces the effective weight penalty, lowering the amount of weight added to the gauge max. (Formula tune-level; see [[Equipment & Loadout]]).
 
 ### The 3-Component Turn
 
@@ -141,7 +149,7 @@ The counter is a normal physical attack with the chosen weapon, aimed along that
 
 ### Weapon Identity & Debuffs (Locked)
 
-- **Every weapon type — and subtype where logical — has an associated debuff chance** that defines its identity. Examples: most blunt weapons carry a chance to stun (with special outliers); axes carry a chance to sunder armor. Debuffs should be logical and create realistic weapon identities.
+- **Every weapon type — and subtype where logical — has an associated debuff chance** that defines its identity. Examples: most blunt weapons carry a chance to stun (with special outliers); axes carry a chance to sunder armor. Debuffs should be logical and create realistic weapon identities. See [[Debuffs]] for the master list and rules.
 - **Exceptions:** Bows and crossbows carry no debuff. Their identity is range and safety.
 - **Polearms (Locked):** spears carry no debuff; their identity is reach and piercing line attacks. Subtypes like halberds and poleaxes may carry debuffs (e.g., sunder or bleed).
 
@@ -154,6 +162,7 @@ The counter is a normal physical attack with the chosen weapon, aimed along that
 - **Requirement:** The game must show a long, projected timeline of upcoming turns.
 - **Dynamic Updates:** The list must update dynamically as actions are taken and charge costs are paid. When a unit acts and pays a charge cost, the list recalculates to show how that affected everyone's upcoming turn order.
 - **Readability:** Must be readable at a glance, allowing the player to plan around charge delays.
+- **No Global Turn Display:** The UI must never display the "Global Turn" counter.
 
 ### No Handholding / Explicit Language
 
@@ -170,6 +179,6 @@ The counter is a normal physical attack with the chosen weapon, aimed along that
 - **Dual-wield and unarmed interaction:** Can a fully unarmed unit attack with both punches in one Action component? Belongs on [[Skills]].
 - **Persistent overwatch passive:** exact unlock tier and behavior. Belongs on [[Skills]].
 - **Ranged minimum ranges:** whether bows/crossbows have minimum ranges. Belongs on [[Equipment & Loadout]] but affects reaction logic.
-- **Exact charge fill rate formulas:** the math governing weight vs. fill speed.
+- **Exact charge fill rate formulas:** the math governing STR weight mitigation.
 - **Exact charge costs per component:** the math for Move (per tile), Action (per type), and Active Skill (per skill).
 - **Reaction skill level caps:** exact numbers for weapon vs. magic caps.
