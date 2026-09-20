@@ -2,6 +2,9 @@
 
 # Skills
 
+**Contents:**
+- [[Skill List]]
+
 Skills define what a unit can do. They are unlocked with skill points, improve through use, and are governed by stats. Skills are assembled from [[Behavior Blocks]] and carry their own scaling, resource costs, ranges, and payloads. This page defines the skill system's rules and framework. The catalog of individual skills is maintained on [[Skill List]] and the category pages.
 
 ---
@@ -11,7 +14,7 @@ Skills define what a unit can do. They are unlocked with skill points, improve t
 Every skill is a data object with the following fields. Per the [[Engineering & Modding Direction|Design Principles]], all fields are editable without touching core code.
 
 - **Name / ID**
-- **Category:** The player-facing unlock tree (Weapon, Armor, Support, Technique, Magic).
+- **Category:** The player-facing unlock tree (Weapon, Armor, Support, Technique, Magic, Handling, Traits).
 - **Behavior Family (Skill Function):** One or more singular-purpose tags describing what the skill object does at the system level. See Section 6.
 - **Activation Mode:** Passive, Action, Active Skill, or Reaction.
 - **Scaling:** Stat weights, configurable per skill. Multi-stat scaling is supported.
@@ -47,13 +50,19 @@ Every skill is a data object with the following fields. Per the [[Engineering & 
 
 ---
 
-## 3. Skill Categories (Current Direction)
+## 3. Skill Categories (Locked)
 
-- **Weapon Skills:** Blade, Polearm, Blunt, Staff, Fists, Bows, Crossbows, Firearms, Axe, Exotic, Spellbooks, Shields.
-- **Armor Skills:** Heavy Armor, Medium Armor, Light Armor, Clothing.
+- **Weapon Skills:** Fists, Daggers, 1H Swords, 2H Swords, Axes, Spears, Hammers, 1H Katana, 2H Katana, Cudgels, Whips, Bows, Crossbows, Firearms, Spellbooks, Instruments, Sidearms, Exotic (catch-all for future types), Shields. Subtypes copied from TOOV; Shields and Exotic retained from our own list (shield attacks are locked on [[Tactical Combat]]). More types may be added later.
+- **Armor Skills:** Heavy Armor, Medium Armor, Light Armor, Clothing. **No gating:** armor skills never restrict who can equip what; equipment is restricted only by stat and weight thresholds. Each armor skill provides a per-piece supportive bonus (below). **Clothing is granted to all recruits at creation.** Armor skills do not modify equipment weight.
+  - **Heavy Armor:** +flat physical armor per piece of heavy armor equipped. (The Wall.)
+  - **Medium Armor:** +HP per piece of medium armor equipped; formula tune-level, may scale with VIT-derived HP. (The Bruiser / Spellblade / Cleric buffer.)
+  - **Light Armor:** +dodge chance per piece of light armor equipped. (The Skirmisher.)
+  - **Clothing:** +Max Mana per piece of clothing equipped. (The Caster and the mana-melee blademaster.)
 - **Support Skills:** Non-magic ally-oriented unlock and modify skills: Singing, Command, Rally, First Aid, and similar CHA-scaled kits.
-- **Technique Skills:** Personal tactical skills: Steal, Sneak, Recruit, Overwatch, Field Medicine, Jump, Wade, and similar.
-- **Magic Skills:** Fire, Ice, Water, Lightning, Earth, Air, Light, Dark.
+- **Technique Skills:** Personal tactical skills: Steal, Sneak, Recruit, Overwatch, Field Medicine, Jump, Wade, Slayer cluster (beasts only, at least two types; no Anatomy-style universal killer skill), and similar.
+- **Magic Skills:** Fire, Ice, Water, Lightning, Earth, Air, Light, Dark, each with an elemental augmentation cluster. Time-type effects (haste, slow) and terrain-type effects (Geomancy-style) distribute across existing schools rather than forming new schools (Current Direction). Summon is a potential ninth school, deferred; if implemented it summons actual temporary units, not special spell-effects.
+- **Handling Skills:** Beast taming and empowerment, golem control, undead mastery, summoning pacts.
+- **Traits:** Beast innate abilities (breaths, natural weapons, species traits). Beast-first; architecturally open for undead and future species decisions. (Setting note: sentient non-human races are currently excluded from the setting, undead excepted; this constraint lives on the setting pages, not here.)
 
 Reaction and Passive are Activation Modes, not Categories. A skill from any category may have a Passive or Reaction activation mode.
 
@@ -91,7 +100,7 @@ Reaction and Passive are Activation Modes, not Categories. A skill from any cate
 ### Payload Effect Types (Layer 2 Tags)
 
 Individual spells, techniques, arts, and consumables carry a singular-purpose Effect Type tag:
-Damage, Heal, Buff, Debuff, Cleanse, Dispel, Control, Displace (immediate relocation of any unit; self-vs-other is defined by targeting), Terrain, Resource, Utility.
+Damage, Heal, Buff, Debuff, Cleanse, Dispel, Control, Displace (immediate relocation of any unit; self-vs-other is defined by targeting), Terrain, Resource, Utility, Summon (temporary unit summoning; implementation deferred).
 
 ---
 
@@ -112,7 +121,7 @@ Singular-purpose tags describing what the skill object does. A skill may carry o
 
 **Multi-tag example (Locked):** Counterattack, Overwatch, and Zone of Control carry **Reaction + Modify**. They never deal damage themselves; they change the conditions under which the unit may make a normal weapon attack, and that attack resolves through the standard weapon-attack pipeline.
 
-**Weapon skill example:** Blade carries **Unlock** (weapon arts) + **Modify** (proficiency scaling of blade attacks).
+**Weapon skill example:** A weapon skill carries **Unlock** (weapon arts) + **Modify** (proficiency scaling of that weapon's attacks).
 
 **Blink guidance:** A blink effect is recommended as a spell/technique payload rather than a standalone active skill. As a payload it carries the Layer 2 tag **Displace**, with targeting defining whether it moves the caster, an ally, or an enemy, and is granted by an Unlock school.
 
@@ -126,13 +135,14 @@ All reaction behavior is governed by [[Reactions & Overwatch|Tactical Combat]].
 - **Rampart Aura (Baseline):** Zone (Passive). Projects a Zone around the unit. Enemies cannot move through a marked tile within a single turn (movement blocker). It does not attack on entry.
 - **Zone of Control (Variant):** A level unlock of Rampart Aura. Reaction + Modify: grants a free attack, drawing from the shared per-cycle reaction cap, when an enemy leaves the aura.
 - **Overwatch:** Active Skill, Reaction + Modify. Sets a watched front arc and ends the turn. Single-shot per activation; draws from the shared per-cycle cap; coexists with counters. Persistent overwatch is a planned later unlock.
+- **Reflect Magic:** Possible payload. Returns a percentage (e.g., 20%) of spell damage taken back to the caster. Not a counterattack; a reaction-style mitigation whose reflected damage is attributed to the payload.
 
 ---
 
 ## 8. Resources: Mana and Charge (Current Direction)
 
 - **Charge Time:** governs turn frequency. All Actions and Active Skills carry a charge cost.
-- **Mana:** a secondary resource pool. Used primarily by Magic payloads, and optionally by powerful Active Skills and specific weapon arts (e.g., a Swordmaster-style art that consumes current mana to scale damage and requires a mana threshold to activate).
+- **Mana:** a secondary resource pool and a **multi-archetype combat resource, not caster-exclusive.** Casters spend it on spells; TOOV-style blademaster/Swordmaster melee spend current mana to scale damage. Clothing's Max Mana support serves both.
 - **Mana economy details** (max pool derivation, regeneration, per-battle vs. per-turn refresh) are open and live on [[Tactical Combat]] and [[Stats]].
 
 ---
@@ -152,16 +162,18 @@ All reaction behavior is governed by [[Reactions & Overwatch|Tactical Combat]].
 
 - **Locked-skill visibility:** locked skills appear greyed with their requirement text; a "newly unlocked" highlight fires when the threshold is met.
 - **Skill List filter/sort:** the Skill List UI must include filter and sort functions (by category, behavior family, level, unlocked/locked, etc.). This is also an [[Interface & Readability]] requirement.
-- **Explicit tooltips:** all payloads use precise, unambiguous language ("all units," "all allies," "all enemies").
+- **Explicit tooltips:** all payloads use precise language ("all units," "all allies," "all enemies").
 
 ---
 
 ## 11. Open Questions
 
-None. All remaining questions live on their assigned home pages:
+None on this page. Remaining questions live on their home pages:
 
 - Level caps per category → category pages / [[Skill List]].
 - Proficiency math and skill point tiers → [[Stat Progression & Growth]].
 - Charge cost bands and mana economy → [[Tactical Combat]]; per-skill costs → category pages.
-- Weapon arts and elements → [[Weapon Skills]] category page (deferred).
+- Weapon arts and elements → [[Weapon Skills]] (deferred).
 - Persistent overwatch unlock tier → Technique category page / [[Skill List]].
+- Summoning school implementation → [[Magic Skills]] (deferred).
+- Medium Armor support formula (flat vs. VIT-scaled) → [[Armor Skills]] (tune).
