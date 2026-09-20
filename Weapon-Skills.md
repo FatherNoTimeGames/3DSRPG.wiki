@@ -2,7 +2,7 @@
 
 # Weapon Skills
 
-Weapon skills are proficiency tracks. Each is an Unlock + Modify skill: leveling it unlocks weapon arts and improves attacks made with that weapon type (damage, accuracy, critical chance). Proficiency is gained by attacking with the weapon. This page defines each weapon skill's identity, debuff, and mechanical niche. Individual weapon arts are designed per weapon as content grows (4 arts per weapon skill, per [[Skills]]).
+Weapon skills are proficiency tracks. Each is an Unlock + Modify skill: leveling it unlocks weapon arts and improves attacks made with that weapon type (damage, accuracy, critical chance). Proficiency is gained by attacking with the weapon. This page defines each weapon skill's identity, [[debuff|Debuffs]], and mechanical niche. Individual weapon arts are designed per weapon as content grows (4 arts per weapon skill, per [[Skills]]).
 
 ---
 
