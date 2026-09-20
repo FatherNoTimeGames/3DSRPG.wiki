@@ -139,11 +139,12 @@ All reaction behavior is governed by [[Reactions & Overwatch|Tactical Combat]].
 
 ---
 
-## 8. Resources: Mana and Charge (Current Direction)
+## 8. Resources: Charge, Mana, and Stamina (Locked)
 
 - **Charge Time:** governs turn frequency. All Actions and Active Skills carry a charge cost.
-- **Mana:** a secondary resource pool and a **multi-archetype combat resource, not caster-exclusive.** Casters spend it on spells; TOOV-style blademaster/Swordmaster melee spend current mana to scale damage. Clothing's Max Mana support serves both.
-- **Mana economy details** (max pool derivation, regeneration, per-battle vs. per-turn refresh) are open and live on [[Tactical Combat]] and [[Stats]].
+- **Mana:** a secondary resource pool. Used primarily by Magic payloads, and optionally by powerful Active Skills and specific weapon arts (e.g., a Swordmaster-style art that consumes current mana to scale damage). Clothing armor provides +Max Mana per piece. Max Mana scales with INT and WIS.
+- **Stamina:** a martial/physical resource pool. Starts at 0 and builds up per battle via hits landed, hits taken, and CT ticks. Max Stamina is fixed at 100 (stat-immune, skill-raiseable). Weapon Arts dump the Stamina bar (base cost + overflow = damage); other physical skills/techniques require fixed Stamina amounts.
+- **Economy details** (exact regen rates, max formulas, charge cost bands) live on [[Tactical Combat]], [[Stats]], and [[Equipment & Loadout]].
 
 ---
 
