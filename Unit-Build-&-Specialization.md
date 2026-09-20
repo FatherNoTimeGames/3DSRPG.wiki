@@ -151,6 +151,7 @@ Skill behavior is categorized by the two-layer model on [[Skills]]: **Behavior F
 ### Weapon Arts (Current Direction)
 
 - **Weapon arts unlock at skill level thresholds.** When a weapon skill reaches a certain level, a weapon art becomes available. Weapon arts are special, powerful abilities tied to that weapon category.
+- **Weapon arts use the Stamina resource.** Activating an art dumps the unit's current Stamina bar. Each art has a base cost to activate; any Stamina spent beyond the base cost (overflow) increases the art's damage.
 - **The elemental question is unresolved.** In Tactics Ogre, weapon arts all carry an elemental attachment. This creates unclear investment decisions: should the player invest in elemental augmentation just because a unit's first weapon art happens to be that element? The elemental system is not rejected, but its implementation needs to justify itself. The approach in One Vision (TOOV) is preferred over Revenant (TOR), but the system should be evaluated on its own merits.
 - **Weapon arts should not be implemented exactly like Tactics Ogre if that feels unsatisfying.** The TO weapon art system may not be the right model. The system should be evaluated on what makes weapon arts meaningful and readable.
 
