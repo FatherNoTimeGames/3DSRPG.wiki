@@ -59,7 +59,7 @@ Positioning modifies accuracy only. Damage amplification from positioning is gat
 - **Default gauge max:** 50 CT. A unit with no equipment weight acts once per 50 CT ticks.
 - **Global turn:** 50 CT ticks (e.g., Turn 1 ends at 50 CT, Turn 2 ends at 100 CT). **Strictly a pacing descriptor** for design and narrative. It is not a mechanical measurement, must never trigger mechanics, and must never be displayed in the UI.
 - **Equipment weight:** Increases the gauge max. A unit with total effective equipment weight `W` has a gauge max of `50 + W` CT. This means heavier units act less frequently (they need more CT ticks to reach their threshold).
-- **Gauge Reset:** After a unit takes its turn, its gauge resets to 0. It must then accumulate enough CT ticks to reach its gauge max again. 
+- **Gauge Reset:** After a unit takes its turn, its gauge resets to 0. It must then accumulate enough CT ticks to reach its gauge max again.
 - **STR mitigation:** STR reduces the effective weight penalty, lowering the amount of weight added to the gauge max. (Formula tune-level; see [[Equipment & Loadout]]).
 
 ### The 3-Component Turn
@@ -86,12 +86,13 @@ A unit's turn consists of up to three components. **All components are optional.
 - **Active Turn Immunity:** A unit cannot trigger reactions while actively taking their own turn.
 - **No Countering a Counter:** Reactions never trigger reactions. A unit hit by a counterattack cannot counter back.
 - **Enemy-Only Trigger:** Reactions only trigger when the source of damage is an enemy. Friendly fire never triggers a reaction.
+- **Trigger Scope (Locked):** Counterattacks trigger on direct weapon attacks, piercing weapon attacks, and **melee AOE weapon attacks** (e.g., Cleave). They do **NOT** trigger on magical or ranged AOE spells, and they do **NOT** trigger on Weapon Arts of any kind. Weapon Arts are committed, telegraphed techniques that bypass reflexive counters.
 - **Reaction Facing Shift:** Triggering a reaction instantly changes the unit's facing to face the triggering attacker.
 - **Weapons Only:** Units can only counter using physical weapon attacks (including the unarmed punch). Magic spells cannot be used to counter.
 
 ### Reaction Targeting & Weapon Fallback (Locked)
 
-When a unit with a reaction skill is hit by an enemy attack (direct, piercing, or AOE):
+When a unit with a reaction skill is hit by an enemy attack (direct, piercing, or melee AOE):
 
 1. **Determine the attack direction:** the line from the reacting unit toward the attacker. For origin-based AOE with no clear line, the line toward the caster/origin.
 2. **Valid targets are enemies only.** Allies standing along the line are ignored for trigger validity and target selection.
@@ -110,6 +111,9 @@ The counter is a normal physical attack with the chosen weapon, aimed along that
 - A Mage hit by an assassin: The Mage cannot cast a spell to counter. They must strike with their equipped staff, or punch if their hands are full/empty.
 - A piercing spear thrust that hits the unit behind its target: that unit's counter fires back along the line. With a spear equipped, the counter itself pierces, hitting both the intervening unit and the original attacker. The original attacker does not counter back (Active Turn Immunity), and the intervening unit does not counter back either (No Countering a Counter).
 - Your own mage's AOE catches you: no counter triggers (Enemy-Only Trigger).
+- An enemy mage's Fireball (magical AOE) hits a unit with Counterattack: no counter triggers (Trigger Scope).
+- An enemy's Cleave (melee AOE) hits a unit with Counterattack: the counter triggers (Trigger Scope).
+- An enemy uses a Weapon Art on a unit with Counterattack: no counter triggers (Trigger Scope).
 
 ### Base Punch (Current Direction)
 
@@ -158,15 +162,37 @@ The counter is a normal physical attack with the chosen weapon, aimed along that
 
 ## 7. Stealth & Detection (Pointer)
 
-Stealth is a concealment state entered via the Stealth Active Skill. Player-controlled stealthed units render translucent to their controller; enemy stealthed units are fully invisible to the opposing team until Stealth breaks. Stealth lasts until the beginning of the stealthed unit's next turn unless broken earlier by damage, action resolution, or Detection. Full rules — entry, breaking, Detection, from-stealth bonuses — live on [[Stealth & Detection]]. Combat-critical cross-references only:
+Stealth is a concealment state entered via the Stealth Active Skill. Player-controlled stealthed units render translucent to their controller; enemy stealthed units are fully invisible to the opposing team until Stealth breaks. Stealth lasts until the beginning of the stealthed unit's next turn unless broken earlier. Full rules — entry, breaking, Detection, from-stealth bonuses — live on [[Stealth & Detection]]. Combat-critical cross-references only:
 
-- **Any damage breaks Stealth,** including area effects and DoT ticks.
+- **Any damage or AOE debuff application breaks Stealth,** including DoT ticks and area effects.
 - **Several debuffs block Stealth:** Expose, Oil, Knockdown, Charm, Sleep, Petrify, Berserk, and Marked (see [[Debuffs]] Section 2).
 - **Single-target enemy payloads cannot select invisible units;** area payloads can include their tiles.
+- **Allied Tells:** Allies interacting with a stealthed unit display persistent UI/VFX to give the opposing team a visual clue without breaking Stealth.
 
 ---
 
-## 8. UI Requirements (Critical)
+## 8. Resources: Mana & Stamina (Spend-Pools)
+
+The charge gauge (Section 3) governs turn frequency. Two spend-pools govern ability usage.
+
+### Mana (magical / arcane)
+
+- Spent on Magic payloads and mana-scaling melee niches (e.g., a blademaster whose damage scales with current mana).
+- **Max Mana (Current Direction):** flat base + scaling from **INT and WIS at equal reduced weights** (both caster archetypes spend mana), + Clothing armor support (+Max Mana per piece), + specific skills that raise it. Exact weights are tune-level. (Alternative considered: scale from the single higher of INT/WIS.)
+- Mana regeneration and per-battle vs per-turn refresh remain open (balancing / [[Stats]]).
+
+### Stamina (martial / physical)
+
+- **Starts at 0** each battle and **builds up** via: a small amount per hit landed, a small amount per hit taken, and a small amount per CT tick. (Amounts tune-level.)
+- **Max Stamina:** baseline **100.** **Not modified by any stat.** Only increased by specific skills that explicitly raise it.
+- **Spent on:** Weapon Arts, physical Active Skills, and Techniques.
+  - **Weapon Arts:** activating an art spends the unit's current Stamina. Each art has a **base cost** (minimum to activate); Stamina spent beyond the base cost (**overflow**) increases the art's damage. Dumping a full bar yields a bigger art.
+  - **Skills & Techniques (default):** require/consume a **fixed Stamina amount** (which may be large), unless the skill states otherwise. No overflow damage scaling by default.
+- **No armor hook:** no armor type grants +Max Stamina or +Stamina regen, because nearly all non-mage units use Stamina (too broad to tie to armor). Mana is niche (mages), which is why Clothing→Max Mana exists.
+
+---
+
+## 9. UI Requirements (Critical)
 
 ### Dynamic Turn Order List
 
@@ -185,7 +211,7 @@ Stealth is a concealment state entered via the Stealth Active Skill. Player-cont
 
 ---
 
-## 9. Open Questions
+## 10. Open Questions
 
 - **Dual-wield and unarmed interaction:** Can a fully unarmed unit attack with both punches in one Action component? Belongs on [[Skills]].
 - **Persistent overwatch passive:** exact unlock tier and behavior. Belongs on [[Skills]].
@@ -193,3 +219,6 @@ Stealth is a concealment state entered via the Stealth Active Skill. Player-cont
 - **Exact charge fill rate formulas:** the math governing STR weight mitigation.
 - **Exact charge costs per component:** the math for Move (per tile), Action (per type), and Active Skill (per skill).
 - **Reaction skill level caps:** exact numbers for weapon vs. magic caps.
+- **Max Mana weights:** exact INT/WIS weights and flat base (Current Direction: equal reduced weights + flat base).
+- **Stamina build amounts:** exact values per hit landed, per hit taken, per CT tick.
+- **Mana regeneration:** per-battle vs per-turn vs per-CT-tick refresh.
