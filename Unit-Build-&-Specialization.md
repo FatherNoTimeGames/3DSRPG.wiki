@@ -101,7 +101,7 @@ See [[Stats]] for budgets, outliers, caps, progression, derived stats, and syste
 
 ## 5. Skills
 
-Skills define what a unit can do. They are unlocked with skill points, improve through use, and are governed by stats. The full skill catalog lives on the [[Skills]] sub-page. This section establishes the architecture.
+Skills define what a unit can do. They are unlocked with skill points, improve through use, and are governed by stats. The full skill catalog and system rules live on the [[Skills]] sub-page. This section establishes the high-level architecture.
 
 ### Skill System Principles (Locked)
 
@@ -117,7 +117,7 @@ Skills define what a unit can do. They are unlocked with skill points, improve t
 
 ### Skill Categories (Current Direction)
 
-Skills are organized into broad categories. These are provisional and will be refined.
+Skills are organized into broad categories. These are provisional and will be refined on their respective category pages.
 
 **Weapon Skill Categories:**
 Blade, Polearm, Blunt, Staff, Fists, Bows, Crossbows, Firearms, Axe, Exotic, Spellbooks, Shields.
@@ -125,25 +125,18 @@ Blade, Polearm, Blunt, Staff, Fists, Bows, Crossbows, Firearms, Axe, Exotic, Spe
 **Armor / Equipment Skill Categories:**
 Heavy Armor, Medium Armor, Light Armor, Clothing.
 
-**Support & Technique Skills:**
-One Hand, Two Hand, Dual Wield, Rampart Aura, Counterhit, Bash, Clarity, Efficacy, Swiftfoot, Jump, Wade, Steadfast, Tactician, Sneak, Steal, Recruit.
+**Support Skills:** 
+Non-magic ally-oriented abilities: Singing, Command, Rally, First Aid, and similar CHA-scaled kits.
+
+**Technique Skills:** 
+Personal tactical utility: Steal, Sneak, Recruit, Overwatch, Field Medicine (grants the Throw Item Action), Jump, Wade, and similar.
 
 **Magic Categories:**
 Fire, Ice, Water, Lightning, Earth, Air, Light (healing, buffs, stabilization), Dark (necromancy, debuffs, fear, curse-like effects).
 
-### Skill Types (Locked)
+### Skill Typing (Superseded — see [[Skills]])
 
-Skills can be:
-- **Passive** — Always active, no cost.
-- **Support** — Buffs, heals, utility.
-- **Reaction** — Triggered by specific conditions (e.g., counterattack when hit).
-- **Area Buff** — Positive effect applied to a zone.
-- **Area Debuff** — Negative effect applied to a zone.
-- **Movement** — Modifies how a unit moves.
-- **Control** — Affects map positioning or unit behavior. Map/positioning control may be passive or active. Unit control should likely be active.
-- **Active** — Directly activated by the player.
-
-See [[Skills]] for the full catalog, scaling details, and behavior block mappings.
+Skill behavior is categorized by the two-layer model on [[Skills]]: **Behavior Family (Skill Function)** tags (Unlock, Modify, Reaction, Zone, Displace, UnitControl, TerrainModify, Resource, Transfer, Social) and **Activation Mode** (Passive, Action, Active Skill, Reaction). The earlier single-list "skill types" vocabulary is superseded and retained here only as a historical note.
 
 ---
 
@@ -176,9 +169,10 @@ See [[Skills]] for the full catalog, scaling details, and behavior block mapping
 - **The elemental question is unresolved.** In Tactics Ogre, weapon arts all carry an elemental attachment. This creates unclear investment decisions: should the player invest in elemental augmentation just because a unit's first weapon art happens to be that element? The elemental system is not rejected, but its implementation needs to justify itself. The approach in One Vision (TOOV) is preferred over Revenant (TOR), but the system should be evaluated on its own merits.
 - **Weapon arts should not be implemented exactly like Tactics Ogre if that feels unsatisfying.** The TO weapon art system may not be the right model. The system should be evaluated on what makes weapon arts meaningful and readable.
 
-### Turn Structure Context
+### Turn Structure Context & Action Paradigm
 
 - **Combat uses a charge-time turn system** (see [[Tactical Combat]]). Actions and active skills carry charge costs defined per skill. The economy of a turn — including the rule that all three components (Move, Action, Active Skill) are optional — is governed on the combat page, not here.
+- **Action vs. Active Skill (Locked):** The Action component is used for payloads that cause damage, heal, or apply primary effects (Basic Attacks, Spells, Weapon Arts). The Active Skill component is strictly for modification, utility, and tactical setup (buffs, stances, next-action modifiers). Active Skills never deal direct damage or healing on activation.
 
 **Open Questions:**
 - Exact skill point gain per level.
