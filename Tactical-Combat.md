@@ -4,6 +4,7 @@
 
 **Contents:**
 - [[Debuffs]]
+- [[Stealth & Detection]]
 
 Tactical Combat is the core gameplay moment. It expresses the [[build system|Unit Build & Specialization]], generates the inputs for the [[narrative|Narrative & Event Web]], and drives the [[death/injury system|Death, Injury & Consequence]]. The core loop uses a charge-time turn structure on a hexagonal grid.
 
@@ -155,7 +156,16 @@ The counter is a normal physical attack with the chosen weapon, aimed along that
 
 ---
 
-## 7. UI Requirements (Critical)
+## 7. Stealth & Detection (Pointer)
+
+Stealth is a concealment state that denies targeting, not information. The full rules — entry, detection, breaking, and from-stealth bonuses — live on [[Stealth & Detection]]. Combat-critical cross-references only:
+
+- **Any damage breaks Stealth:** a stealthed unit that takes damage (weapon hit, spell, DoT tick) loses the state immediately.
+- **Several debuffs block Stealth:** Expose, Oil, Knockdown, Charm, Sleep, Petrify, Berserk, and Marked prevent entering or maintaining Stealth (see [[Debuffs]] Section 2).
+
+---
+
+## 8. UI Requirements (Critical)
 
 ### Dynamic Turn Order List
 
