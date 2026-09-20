@@ -115,7 +115,7 @@ Every skill entry on a category page must include the following fields, mirrorin
 - **Prerequisites:** cross-category eligibility and/or prerequisite skill levels, or "None."
 - **Level Cap:** category cap once locked *(deferred)*.
 - **Payloads:** for Unlock skills, the list of granted attacks/spells/techniques/arts with their level gates. For non-Unlock skills, "N/A."
-- **Resource Costs:** Charge *(tune)* and/or Mana *(tune)*.
+- **Resource Costs:** Charge *(tune)*, Mana *(tune)*, and/or Stamina *(tune/requirement)*.
 - **Range / Shape:** targeting rules, or "Self."
 - **Friendly Fire:** Yes / No / N/A.
 - **Tooltip:** explicit, unambiguous player-facing text using "all units," "all allies," or "all enemies."
