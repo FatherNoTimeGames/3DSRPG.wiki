@@ -8,6 +8,8 @@
 - [[Support Skills]]
 - [[Technique Skills]]
 - [[Magic Skills]]
+- [[Handling Skills]]
+- [[Traits]]
 
 The Skill List is the master catalog index for every skill in the game. The system rules, framework, and tagging model live on [[Skills]]; this page and its category sub-pages hold the actual skill content. This page defines how the catalog is organized and how every skill entry must be documented.
 
@@ -27,25 +29,32 @@ The Skill List is the master catalog index for every skill in the game. The syst
 
 ### Weapon Skills
 *Page: [[Weapon Skills]]* (Status: Empty)
-- Blade
-- Polearm
-- Blunt
-- Staff
 - Fists
+- Daggers
+- 1H Swords
+- 2H Swords
+- Axes
+- Spears
+- Hammers
+- 1H Katana
+- 2H Katana
+- Cudgels
+- Whips
 - Bows
 - Crossbows
 - Firearms
-- Axe
-- Exotic
 - Spellbooks
+- Instruments
+- Sidearms
+- Exotic (catch-all)
 - Shields
 
 ### Armor Skills
 *Page: [[Armor Skills]]* (Status: Empty)
-- Heavy Armor
-- Medium Armor
-- Light Armor
-- Clothing
+- Heavy Armor (no gate; +flat physical armor per piece equipped)
+- Medium Armor (no gate; +HP per piece equipped; formula tune)
+- Light Armor (no gate; +dodge chance per piece equipped)
+- Clothing (granted to all recruits; +Max Mana per piece equipped)
 
 ### Support Skills
 *Page: [[Support Skills]]* (Status: Empty)
@@ -64,18 +73,32 @@ The Skill List is the master catalog index for every skill in the game. The syst
 - Field Medicine
 - Jump
 - Wade
+- Slayer cluster (beasts only, at least two types)
 - *(Other personal utility)*
 
 ### Magic Skills
 *Page: [[Magic Skills]]* (Status: Empty)
-- Fire
-- Ice
-- Water
-- Lightning
-- Earth
-- Air
-- Light
-- Dark
+- Fire (+ elemental augmentation cluster)
+- Ice (+ elemental augmentation cluster)
+- Water (+ elemental augmentation cluster)
+- Lightning (+ elemental augmentation cluster)
+- Earth (+ elemental augmentation cluster; home for terrain-type effects)
+- Air (+ elemental augmentation cluster)
+- Light (+ elemental augmentation cluster; home for haste-type effects)
+- Dark (+ elemental augmentation cluster)
+- Summon (potential ninth school; deferred; temporary-unit model)
+
+### Handling Skills
+*Page: [[Handling Skills]]* (Status: Empty)
+- Beast taming and empowerment
+- Golem control
+- Undead mastery
+- Summoning pacts
+
+### Traits
+*Page: [[Traits]]* (Status: Empty)
+- Beast innate abilities (breaths, natural weapons, species traits)
+- *(Architecturally open for undead and future species)*
 
 ---
 
@@ -125,7 +148,7 @@ Full definitions live on [[Skills]]. Reproduced here for catalog readability.
 
 **Activation Mode:** Passive, Action, Active Skill, Reaction.
 
-**Payload Effect Type:** Damage, Heal, Buff, Debuff, Cleanse, Dispel, Control, Displace, Terrain, Resource, Utility.
+**Payload Effect Type:** Damage, Heal, Buff, Debuff, Cleanse, Dispel, Control, Displace, Terrain, Resource, Utility, Summon (deferred).
 
 ---
 
@@ -151,5 +174,5 @@ Carried from [[Skills]] Section 10 and [[Interface & Readability]]:
 
 ## 7. Open Questions
 
-- **Sub-page splitting threshold:** at what size does a category page split into per-weapon-type or per-magic-school sub-pages? (Proposed: split when a single category page exceeds roughly 30 entries or becomes hard to scan).
+- **Sub-page splitting threshold:** at what size does a category page split into per-weapon-type or per-magic-school sub-pages? (Proposed: split when a single category page exceeds roughly 30 entries or becomes hard to scan.)
 - **Naming conventions:** whether skill names follow any pattern (e.g., weapon arts named after the weapon, spells named after the school).
