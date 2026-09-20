@@ -10,8 +10,9 @@ Master reference list and rules for negative status effects. This page is the re
 
 - **Turn:** a unit's full charge-time turn, comprising up to three **Components**: Move, Action, Active Skill.
 - **Component:** one of the three things a unit may do on its turn.
-- **RT (Charge Time tick):** the base unit of time in the charge-time system. Charge meters fill at X charge per RT tick. Turn frequency is determined by how many RT ticks it takes for a unit's meter to reach the activation threshold.
-- **Debuff durations are measured in RT ticks.**
+- **CT (Charge Time tick):** the base unit of time in the charge-time system. 1 CT tick passes; every unit's charge gauge receives +1 CT.
+- **Global turn:** 50 CT ticks. Strictly a pacing descriptor for design and narrative (e.g., "Turn 1", "Turn 2"). It is not a mechanical measurement, must never trigger mechanics, and must never be displayed in the UI.
+- **Debuff durations are measured in CT ticks.**
 - The term "activation" is retired and must not be used in wiki text or tooltips.
 
 ---
@@ -29,9 +30,9 @@ All debuff effects are **fixed and percentage-based** so they remain relevant ac
 | **Hamstring** | Movement down | Reduced movement range |
 | **Shaken** | Sustain down | Reduced healing received |
 | **Enfeeble** | Offense down | Reduced damage dealt |
-| **Bleed** | Damage-over-time | % max HP loss per tick (every N RT ticks). Secondary: reduced damage dealt by ≤5% while active. |
-| **Poison** | Damage-over-time | % max HP loss per tick (every N RT ticks). Secondary: reduced physical armor by ≤5% while active. |
-| **Burn** | Damage-over-time | % max HP loss per tick (every N RT ticks). Secondary: reduced dodge by ≤5% while active. |
+| **Bleed** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced damage dealt by ≤5% while active. |
+| **Poison** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced physical armor by ≤5% while active. |
+| **Burn** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced dodge by ≤5% while active. |
 | **Suppression** | Action economy | +fixed charge cost to next turn |
 | **Slow** | Action economy | Reduced charge fill rate |
 | **Expose** | Defense down | Reduced magic mitigation |
@@ -56,16 +57,16 @@ All debuff effects are **fixed and percentage-based** so they remain relevant ac
 ## 4. Resistance (Locked)
 
 - **Resolve is the sole stat that reduces debuff application chance,** on both paths.
-- Resolve does not shorten durations (durations are static in RT ticks) and does not grant immunity at any threshold.
+- Resolve does not shorten durations (durations are static in CT ticks) and does not grant immunity at any threshold.
 - **One-shot ward exception (Current Direction):** a ward buff payload may grant immunity to a **single** debuff application, consumed on that instance (used and lost whether or not the debuff would have stuck). Medium-high cost, skill-level gated to mid-game. This is the only immunity in the system.
 
 ---
 
 ## 5. Duration & Timing (Current Direction)
 
-- Durations are static per payload (Locked), measured in **RT ticks.**
-- **Damage-over-time ticks resolve at fixed RT tick intervals** (tune per DoT; TOOV poison = 50 RT ticks; we will likely use higher frequency, e.g., every 20 RT ticks, for DoTs to feel impactful). A DoT does **not** tick on application.
-- **Stun (Locked ruling):** for its duration (in RT ticks), each time the affected unit attempts an **Action component or an Active Skill component,** there is a fixed chance (tune) that the component is skipped and lost. **Move components are never affected.** The roll happens per attempted component, independently.
+- Durations are static per payload (Locked), measured in **CT ticks.**
+- **Damage-over-time ticks resolve at fixed CT tick intervals** (baseline 50 CT ticks for all V1 DoTs, matching TOOV poison). A DoT does **not** tick on application.
+- **Stun (Locked ruling):** for its duration (in CT ticks), each time the affected unit attempts an **Action component or an Active Skill component,** there is a fixed chance (tune) that the component is skipped and lost. **Move components are never affected.** The roll happens per attempted component, independently.
 - **Suppression (planned):** adds a fixed charge cost to the target's next turn; the target still acts, but later.
 
 ---
@@ -91,5 +92,4 @@ All debuff effects are **fixed and percentage-based** so they remain relevant ac
 
 ## 8. Open Questions
 
-- **DoT tick frequency:** confirm a higher frequency than TOOV's 50 RT ticks (e.g., every 20 RT ticks) for our DoTs to feel impactful, or stick with 50.
 - **Stun skip chance per component:** confirm the fixed % (tune) applied to each Action/Active Skill attempt.
