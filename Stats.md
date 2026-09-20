@@ -119,6 +119,8 @@ Derived stats are calculated from base stats, equipment, and skills. They are no
 - **Magic Mitigation:** Derived from Resolve (sole stat source) + possibly equipment (open question). Armor does NOT reduce magic damage.
 - **Charge Fill Rate:** Modified by total equipment weight. Heavier gear fills slower. See [[Tactical Combat]].
 - **Debuff Resistance:** Derived from Resolve. Reduces enemy debuff success chance.
+- **Max Mana:** Flat base + scaling from INT and WIS at equal reduced weights. (Modified by Clothing armor support and specific skills).
+- **Max Stamina:** Baseline 100. Not modified by any stat. Only increased by specific skills that explicitly raise it.
 
 ---
 
