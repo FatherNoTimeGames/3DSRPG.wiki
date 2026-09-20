@@ -158,10 +158,11 @@ The counter is a normal physical attack with the chosen weapon, aimed along that
 
 ## 7. Stealth & Detection (Pointer)
 
-Stealth is a concealment state that denies targeting, not information. The full rules — entry, detection, breaking, and from-stealth bonuses — live on [[Stealth & Detection]]. Combat-critical cross-references only:
+Stealth is a concealment state entered via the Stealth Active Skill. Player-controlled stealthed units render translucent to their controller; enemy stealthed units are fully invisible to the opposing team until Stealth breaks. Stealth lasts until the beginning of the stealthed unit's next turn unless broken earlier by damage, action resolution, or Detection. Full rules — entry, breaking, Detection, from-stealth bonuses — live on [[Stealth & Detection]]. Combat-critical cross-references only:
 
-- **Any damage breaks Stealth:** a stealthed unit that takes damage (weapon hit, spell, DoT tick) loses the state immediately.
-- **Several debuffs block Stealth:** Expose, Oil, Knockdown, Charm, Sleep, Petrify, Berserk, and Marked prevent entering or maintaining Stealth (see [[Debuffs]] Section 2).
+- **Any damage breaks Stealth,** including area effects and DoT ticks.
+- **Several debuffs block Stealth:** Expose, Oil, Knockdown, Charm, Sleep, Petrify, Berserk, and Marked (see [[Debuffs]] Section 2).
+- **Single-target enemy payloads cannot select invisible units;** area payloads can include their tiles.
 
 ---
 
@@ -184,7 +185,7 @@ Stealth is a concealment state that denies targeting, not information. The full 
 
 ---
 
-## 8. Open Questions
+## 9. Open Questions
 
 - **Dual-wield and unarmed interaction:** Can a fully unarmed unit attack with both punches in one Action component? Belongs on [[Skills]].
 - **Persistent overwatch passive:** exact unlock tier and behavior. Belongs on [[Skills]].
