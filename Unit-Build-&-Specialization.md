@@ -115,24 +115,9 @@ Skills define what a unit can do. They are unlocked with skill points, improve t
 - **The system should avoid forcing a limited skill deck.** Characters should not be restricted to equipping only 3-4 skills. If a deck limit is needed, it should be generous enough to allow meaningful choice.
 - **The system should prevent late-game bloat and samey builds.** If every character ends up with the same toolkit, the system has failed.
 
-### Skill Categories (Current Direction)
+### Skill Categories (Pointer)
 
-Skills are organized into broad categories. These are provisional and will be refined on their respective category pages.
-
-**Weapon Skill Categories:**
-Blade, Polearm, Blunt, Staff, Fists, Bows, Crossbows, Firearms, Axe, Exotic, Spellbooks, Shields.
-
-**Armor / Equipment Skill Categories:**
-Heavy Armor, Medium Armor, Light Armor, Clothing.
-
-**Support Skills:** 
-Non-magic ally-oriented abilities: Singing, Command, Rally, First Aid, and similar CHA-scaled kits.
-
-**Technique Skills:** 
-Personal tactical utility: Steal, Sneak, Recruit, Overwatch, Field Medicine (grants the Throw Item Action), Jump, Wade, and similar.
-
-**Magic Categories:**
-Fire, Ice, Water, Lightning, Earth, Air, Light (healing, buffs, stabilization), Dark (necromancy, debuffs, fear, curse-like effects).
+The authoritative category list — Weapon subtypes, Armor, Support, Technique, Magic, Handling, and Traits — lives on [[Skills]] Section 3 and is indexed on [[Skill List]]. This page does not duplicate it, to prevent drift. The locked principles that govern all categories remain: specialists through build not titles; full build agency; specialization emergent from use; depth without bloat; recommendation guides never gates.
 
 ### Skill Typing (Superseded — see [[Skills]])
 
