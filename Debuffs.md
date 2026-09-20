@@ -38,20 +38,23 @@ All debuff effects are **fixed and percentage-based** so they remain relevant ac
 | **Stagger** | Offense down | Reduced accuracy for the duration |
 | **Enfeeble** | Offense down | Reduced damage dealt |
 | **Diminish** | Offense down | Reduced healing output |
-| **Withered** | Pool down | Reduced Max HP (current HP clamped) |
-| **Addled** | Pool down | Reduced Max Mana |
-| **Thorns** | Retaliation | Melee attackers receive a % of the damage they deal |
+| **Withered** | Pool down | Reduces Max HP by a % (current HP drops if it exceeds the new maximum) |
+| **Addled** | Pool down | Reduces Max Mana by a % (current Mana drops if it exceeds the new maximum) |
+| **Feedback** | Retaliation | Melee attackers receive a % of the damage they deal to the affected unit |
 | **Bleed** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced damage dealt by ≤5% while active. |
 | **Poison** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced physical armor by ≤5% while active. |
 | **Burn** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced dodge by ≤5% while active. |
+| **Oiled** | Synergy | Primary: Slippery (cannot maintain Stealth/Sneak). Secondary: the next Fire damage received also applies Burn. |
 | **Shaken** | Sustain down | Reduced healing received |
 | **Fear** | Behavior | Demoralized package: −10% to accuracy, damage dealt, physical armor, dodge, magic mitigation, and healing received. Target is unrecruitable for the duration. |
 | **Charm** | Behavior | Compelled to attack allies or aid enemies. Target is unrecruitable for the duration. **Removed by any damage.** |
 | **Silence** | Behavior | Prevents Magic payloads and recruitment abilities (Recruit, social recruitment). Target can still be recruited. |
 | **Sleep** | Behavior | Skips turns entirely; cannot dodge. **Removed by any damage.** |
 | **Petrify** | Behavior | Cannot move, act, or dodge; damage taken reduced by a %. A protective time-out: removes a unit from the fight but makes it hard to finish. |
+| **Berserk** | Behavior | May only use the Action component to attack with the primary weapon. Gains a damage bonus. Cannot use Active Skills. |
 | **Disarmed** | Equipment | Cannot make weapon attacks (punch only) for the duration. Weapon returns automatically at expiry. |
 | **Deafened** | Behavior | Immune to Singing and Command school payloads, friendly and hostile alike |
+| **Marked (Source)** | Amplification | Increases all damage taken from the specific source that applied this debuff by a %. |
 
 ---
 
@@ -105,7 +108,7 @@ All debuff effects are **fixed and percentage-based** so they remain relevant ac
 
 Every status reviewed from Tactics Ogre / TOOV, FFT, Battle Brothers, D&D, and Pathfinder is accounted for here: implemented, mapped into an existing debuff, or rejected with a reason.
 
-**Implemented (new, this pass):** Stop, Petrify, Withered, Addled, Averse (Element), Leaden, Thorns, Diminish, Confuse, Berserk, Taunted, Oil, Knockdown, Disarmed, Deafened, Shackle.
+**Implemented (new, this pass):** Stop, Petrify, Withered, Addled, Averse (Element), Feedback, Diminish, Berserk, Knockdown, Disarmed, Deafened, Shackle, Marked (Source), Oiled.
 
 **Mapped (redundant with an existing debuff):**
 - TO Breached → Sunder. TO Enfeebled → Expose. TO Weakened / Spoilspell / FFT damage-down → Enfeeble (we do not split physical/magic offense reduction).
@@ -113,7 +116,7 @@ Every status reviewed from Tactics Ogre / TOOV, FFT, Battle Brothers, D&D, and P
 - TO Misstep / TO Stagger (dodge) → Unsteady (we do not split dodge by attack type).
 - TO Hobbled → Hamstring. TO Bound / FFT Immobilize / Don't Move / entangle/net roots → Root. TO Slowed / FFT Slow / fatigue & exhaustion → Slow.
 - TO Asleep → Sleep (refined: cannot dodge). TO Charmed → Charm. TO Frightened → Fear. TO Silenced → Silence (refined: blocks recruitment abilities). TO Stunned → Stun (refined: Move immune). TO Stopped → Stop.
-- FFT Oil → Oil. BB Taunt → Taunted. FFT/TO/D&D confuse & berserk → Confuse / Berserk. D&D/FFT disarm & steal-weapon → Disarmed. D&D prone → Knockdown.
+- FFT Oil → Oiled. D&D/FFT disarm & steal-weapon → Disarmed. D&D prone → Knockdown.
 
 **Rejected (with reason):**
 - TO Envenomed: a stronger Poison violates the single-strength rule.
@@ -122,7 +125,8 @@ Every status reviewed from Tactics Ogre / TOOV, FFT, Battle Brothers, D&D, and P
 - TO Soaked-equivalents: redundant with Averse (Element).
 - FFT Frog / Pumpkin / Crystal transformations: tonal mismatch with the dark human narrative; transformation states deferred to the death page and Dark magic (Zombie likewise).
 - TO Deceased / Incapacitated / Stilled / Near Death: not debuffs; they live on [[Death, Injury & Consequence]].
-- **Paranoia / Panic and other random position-change control:** rejected per ruling against randomness in positioning.
+- TO Leaden: requires flying units to be meaningful; deferred until flying units are implemented.
+- TO Confuse / Paranoia / Panic / Taunt: rejected per ruling against randomness and forced position/target control.
 
 **Buff-side observations (recorded for the future buffs page):** TO Negate/Nullify validate the one-shot ward; "-Bringer" coatings (Poison-Bringer, Stun-Bringer) are the buff-side of on-hit riders (coated weapons); Battering Ram (ignore Rampart Aura) is the siege counter to Rampart Aura; Sanctified (undead repel) and Touched (elemental infusion) are candidates; Quicken is the buff mirror of Slow.
 
