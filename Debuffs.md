@@ -30,31 +30,31 @@ All debuff effects are **fixed and percentage-based** so they remain relevant ac
 | **Suppression** | Action economy | +fixed charge cost to next turn. Reserved for very special skills and arts only. |
 | **Sunder** | Defense down | Reduced physical armor |
 | **Unsteady** | Defense down | Reduced dodge |
-| **Expose** | Defense down | Reduced magic mitigation |
+| **Expose** | Defense down | Reduced magic mitigation. Cannot enter or maintain Stealth. |
 | **Averse (Element)** | Defense down | Increased damage taken from the named element |
 | **Root** | Movement down | Cannot move; can still act |
 | **Hamstring** | Movement down | Reduced movement range |
-| **Knockdown** | Movement down | Package: reduced dodge vs melee, increased dodge vs ranged; standing requires a Move component |
+| **Knockdown** | Movement down | Package: reduced dodge vs melee, increased dodge vs ranged; standing requires a Move component. Cannot enter or maintain Stealth. |
 | **Stagger** | Offense down | Reduced accuracy for the duration |
 | **Enfeeble** | Offense down | Reduced damage dealt |
 | **Diminish** | Offense down | Reduced healing output |
 | **Withered** | Pool down | Reduces Max HP by a % (current HP drops if it exceeds the new maximum) |
 | **Addled** | Pool down | Reduces Max Mana by a % (current Mana drops if it exceeds the new maximum) |
-| **Feedback** | Retaliation | Melee attackers receive a % of the damage they deal to the affected unit |
+| **Backlash** | Retaliation | Melee attackers receive a % of the damage they deal to the affected unit |
 | **Bleed** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced damage dealt by ≤5% while active. |
 | **Poison** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced physical armor by ≤5% while active. |
 | **Burn** | Damage-over-time | % max HP loss per tick (every 50 CT ticks). Secondary: reduced dodge by ≤5% while active. |
-| **Oiled** | Synergy | Primary: Slippery (cannot maintain Stealth/Sneak). Secondary: the next Fire damage received also applies Burn. |
+| **Oil** | Synergy | Primary: Cannot enter or maintain Stealth. Secondary: the next Fire damage received also applies Burn. |
 | **Shaken** | Sustain down | Reduced healing received |
 | **Fear** | Behavior | Demoralized package: −10% to accuracy, damage dealt, physical armor, dodge, magic mitigation, and healing received. Target is unrecruitable for the duration. |
-| **Charm** | Behavior | Compelled to attack allies or aid enemies. Target is unrecruitable for the duration. **Removed by any damage.** |
+| **Charm** | Behavior | Compelled to attack allies or aid enemies. Cannot enter or maintain Stealth. Target is unrecruitable for the duration. **Removed by any damage.** |
 | **Silence** | Behavior | Prevents Magic payloads and recruitment abilities (Recruit, social recruitment). Target can still be recruited. |
-| **Sleep** | Behavior | Skips turns entirely; cannot dodge. **Removed by any damage.** |
-| **Petrify** | Behavior | Cannot move, act, or dodge; damage taken reduced by a %. A protective time-out: removes a unit from the fight but makes it hard to finish. |
-| **Berserk** | Behavior | May only use the Action component to attack with the primary weapon. Gains a damage bonus. Cannot use Active Skills. |
+| **Sleep** | Behavior | Skips turns entirely; cannot dodge. Cannot enter or maintain Stealth. **Removed by any damage.** |
+| **Petrify** | Behavior | Cannot move, act, or dodge; damage taken reduced by a %. Cannot enter or maintain Stealth. A protective time-out: removes a unit from the fight but makes it hard to finish. |
+| **Berserk** | Behavior | May only use the Action component to attack with the primary weapon. Gains a damage bonus. Cannot use Active Skills. Cannot enter or maintain Stealth. |
 | **Disarmed** | Equipment | Cannot make weapon attacks (punch only) for the duration. Weapon returns automatically at expiry. |
 | **Deafened** | Behavior | Immune to Singing and Command school payloads, friendly and hostile alike |
-| **Marked (Source)** | Amplification | Increases all damage taken from the specific source that applied this debuff by a %. |
+| **Marked (Source)** | Amplification | Increases all damage taken from the specific source that applied this debuff by a %. Cannot enter or maintain Stealth. |
 
 ---
 
@@ -108,7 +108,7 @@ All debuff effects are **fixed and percentage-based** so they remain relevant ac
 
 Every status reviewed from Tactics Ogre / TOOV, FFT, Battle Brothers, D&D, and Pathfinder is accounted for here: implemented, mapped into an existing debuff, or rejected with a reason.
 
-**Implemented (new, this pass):** Stop, Petrify, Withered, Addled, Averse (Element), Feedback, Diminish, Berserk, Knockdown, Disarmed, Deafened, Shackle, Marked (Source), Oiled.
+**Implemented (new, this pass):** Stop, Petrify, Withered, Addled, Averse (Element), Backlash, Diminish, Berserk, Knockdown, Disarmed, Deafened, Shackle, Marked (Source), Oil.
 
 **Mapped (redundant with an existing debuff):**
 - TO Breached → Sunder. TO Enfeebled → Expose. TO Weakened / Spoilspell / FFT damage-down → Enfeeble (we do not split physical/magic offense reduction).
@@ -116,7 +116,7 @@ Every status reviewed from Tactics Ogre / TOOV, FFT, Battle Brothers, D&D, and P
 - TO Misstep / TO Stagger (dodge) → Unsteady (we do not split dodge by attack type).
 - TO Hobbled → Hamstring. TO Bound / FFT Immobilize / Don't Move / entangle/net roots → Root. TO Slowed / FFT Slow / fatigue & exhaustion → Slow.
 - TO Asleep → Sleep (refined: cannot dodge). TO Charmed → Charm. TO Frightened → Fear. TO Silenced → Silence (refined: blocks recruitment abilities). TO Stunned → Stun (refined: Move immune). TO Stopped → Stop.
-- FFT Oil → Oiled. D&D/FFT disarm & steal-weapon → Disarmed. D&D prone → Knockdown.
+- FFT Oil → Oil. D&D/FFT disarm & steal-weapon → Disarmed. D&D prone → Knockdown.
 
 **Rejected (with reason):**
 - TO Envenomed: a stronger Poison violates the single-strength rule.
